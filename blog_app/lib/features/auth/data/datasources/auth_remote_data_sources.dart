@@ -25,6 +25,7 @@ abstract interface class AuthRemoteDataSources {
 
   Future<UserModel?> getCurrentUserData();
 }
+
 /// depending on datasource i.e supabase
 class AuthRemoteDataSourcesImpl implements AuthRemoteDataSources {
   
@@ -33,6 +34,7 @@ class AuthRemoteDataSourcesImpl implements AuthRemoteDataSources {
 
   AuthRemoteDataSourcesImpl(this.supabaseClient);
 
+  /// Login Method
   @override
   Future<UserModel> loginWithEmailPassword({
     required String email,
@@ -63,6 +65,7 @@ class AuthRemoteDataSourcesImpl implements AuthRemoteDataSources {
   Session? get currentUserSession => supabaseClient.auth.currentSession;
 
 
+  /// SignUp Method
   @override
   Future<UserModel> signUpWithEmailPassword({
     required String name,
@@ -108,6 +111,7 @@ class AuthRemoteDataSourcesImpl implements AuthRemoteDataSources {
     }
   }
 
+ ///  queries the profiles table filtered by the current session's user id 
   @override
   Future<UserModel?> getCurrentUserData() async {
     try{

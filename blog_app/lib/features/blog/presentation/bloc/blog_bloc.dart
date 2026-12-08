@@ -38,6 +38,7 @@ class BlogBloc extends Bloc<BlogEvent, BlogState> {
     );
   }
 
+// catch-all handler emits BlogLoading() for every event first, then _onFetchAllBlogs calls the usecase and folds the result into BlogFailure or BlogDisplaySuccess.
   void  _onFetchAllBlogs(
     BlogFetchGetAllBlogs event, 
     Emitter<BlogState> emit)

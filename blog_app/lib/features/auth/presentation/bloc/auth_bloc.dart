@@ -1,3 +1,5 @@
+// ignore_for_file: avoid_print
+
 import 'package:blog_app/core/usecase/usecase.dart';
 
 import 'package:flutter/foundation.dart';
@@ -31,7 +33,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         _currentUser =  currentUser,
         _appUserCubit = appUserCubit,
         super(AuthInitial()) {
-          on<AuthEvent>((_, emit) => emit(AuthLoading()));
+          on<AuthEvent>((_, emit) => emit(AuthLoading())); // a catch-all. Any auth event first flips the UI to a loading spinner. This runs before the specific handler below it.
         on<AuthSignUp>(_onAuthSignUp);
         on<AuthLogin>(_onAuthLogin);
         on<AuthIsUserLoggedIn>(_isUserLoggedIn);

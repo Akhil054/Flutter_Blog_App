@@ -13,8 +13,11 @@ import '../datasources/auth_remote_data_sources.dart';
 class AuthRepositoryImp  implements AuthRepository {
   final AuthRemoteDataSources remoteDataSource;
   final ConnectionChecker connectionChecker;
-  AuthRepositoryImp(this.remoteDataSource, this.connectionChecker);
 
+  AuthRepositoryImp(
+    this.remoteDataSource, 
+    this.connectionChecker
+  );
 
 
   @override
@@ -45,6 +48,9 @@ class AuthRepositoryImp  implements AuthRepository {
         );
   }
 
+/// is special-cased: if there's no internet, it doesn't fail outright — it falls back to remoteDataSource.currentUserSession 
+/// (locally cached Supabase session) and builds a minimal UserModel from it. Only if online does it hit getCurrentUserData() 
+/// for the full profile. This is why the app can still say "you're logged in" offline.
   @override
   Future<Either<Failure, User>> CurrentUser() async {
     try{
